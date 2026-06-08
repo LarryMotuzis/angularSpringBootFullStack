@@ -60,13 +60,17 @@ CREATE TABLE userroles
 
 DROP TABLE IF EXISTS events;
 
+-- Gap 3 (Transparent Risk Decisions): the three RISK_* types below were added to the
+-- CHECK constraint and the seed INSERT so risk decisions can be logged through the
+-- existing event/Activity-Logs pipeline. They mirror the values in EventType.java.
 CREATE TABLE events
 (
     id          BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
     type        VARCHAR(50)     NOT NULL CHECK (type IN
                                                 ('LOGIN_ATTEMPT', 'LOGIN_ATTEMPT_FAILURE', 'LOGIN_ATTEMPT_SUCCESS',
                                                  'PROFILE_UPDATE', 'PROFILE_PICTURE_UPDATE', 'ROLE_UPDATE',
-                                                 'ACCOUNT_SETTINGS_UPDATE', 'PASSWORD_UPDATE', 'MFA_UPDATE')),
+                                                 'ACCOUNT_SETTINGS_UPDATE', 'PASSWORD_UPDATE', 'MFA_UPDATE',
+                                                 'RISK_CHALLENGE_ISSUED', 'RISK_ACCESS_BLOCKED', 'RISK_STEP_UP_PASSED')),
     description VARCHAR(255)    NOT NULL,
     CONSTRAINT UQ_Events_Type UNIQUE (type)
 );
@@ -80,7 +84,10 @@ VALUES ('LOGIN_ATTEMPT', 'You tried to log-in :)'),
        ('ROLE_UPDATE', 'You have updated your role and permissions :)'),
        ('ACCOUNT_SETTINGS_UPDATE', 'You have updated your account settings :)'),
        ('PASSWORD_UPDATE', 'You have updated your password successfully :)'),
-       ('MFA_UPDATE', 'You have updated your multi-factor authentication settings :)');
+       ('MFA_UPDATE', 'You have updated your multi-factor authentication settings :)'),
+       ('RISK_CHALLENGE_ISSUED', 'We asked you to verify it''s really you because this sign-in looked unusual :)'),
+       ('RISK_ACCESS_BLOCKED', 'We paused a request on your account to keep it safe :('),
+       ('RISK_STEP_UP_PASSED', 'You confirmed your identity and we let the request continue :)');
 
 DROP TABLE IF EXISTS userevents;
 

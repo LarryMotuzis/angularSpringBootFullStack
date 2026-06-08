@@ -50,7 +50,19 @@ public enum EventType {
     /**
      * Fired when the user enables or disables multifactor authentication.
      */
-    MFA_UPDATE("You have updated your multi-factor authentication settings :)");
+    MFA_UPDATE("You have updated your multi-factor authentication settings :)"),
+    /**
+     * Fired when the risk engine challenges a request mid-session (step-up).
+     */
+    RISK_CHALLENGE_ISSUED("We asked you to verify it's really you because this sign-in looked unusual :)"),
+    /**
+     * Fired when the risk engine blocks a request outright.
+     */
+    RISK_ACCESS_BLOCKED("We paused a request on your account to keep it safe :("),
+    /**
+     * Fired when the user clears a step-up challenge and the request continues.
+     */
+    RISK_STEP_UP_PASSED("You confirmed your identity and we let the request continue :)");
 
     /**
      * -- GETTER --
